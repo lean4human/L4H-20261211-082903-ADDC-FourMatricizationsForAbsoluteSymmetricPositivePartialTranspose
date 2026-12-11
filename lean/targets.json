@@ -24,6 +24,30 @@
           "value": "判定指定四个矩阵的半正定性是否刻画局部维数为四时的绝对对称 PPT 性质。"
         }
       },
+      "review": {
+        "boundary_cases": "Repeated or zero eigenvalues and non-strict positive semidefiniteness are included when the entries sum to one. The all-zero spectrum is excluded by the trace-one condition.",
+        "correspondence": {
+          "conclusion": "The full symmetric-matricization test and the conjunction of the four displayed tests must agree. The full test implies the conjunction by specialization, and the converse is the unresolved implication.",
+          "correspondence": "Theorem One identifies the projected operator condition with the full spectral test. Every admissible tuple occurs as a state spectrum. Lean encodes all upper-triangle placements by permutations and tests real positive semidefiniteness by nonnegative quadratic forms. All four named permutations reproduce the original matrices entry by entry.",
+          "definitions": "The state is positive semidefinite Hermitian of trace one. Absolute symmetric PPT uses all unitaries on the symmetric subspace and the second-factor partial transpose, extended by zero before transposing and then compressed on both sides. A symmetric matricization is an upper-triangular placement added to its transpose.",
+          "hypotheses": "The ten subspace eigenvalues are ordered non-increasingly, nonnegative, and sum to one. Lean uses an antitone real spectrum on ten indices, nonnegativity at the last index, and a unit finite sum.",
+          "reviewer": "site-review-wNCZ30xz_dx4O3OlzU0uXbRG0WU46W9nKH7_3vILp3E",
+          "scope": "The target formalizes the numbered dimension-four conjecture. Section Six item d recurs to this case and separately asks about a minimal test family in general. The adjacent witness-spectrum question in item c has its own proposition and proof.",
+          "source_statement": "Conjecture One on printed page fourteen of the first arXiv version asks whether the four displayed matrices are jointly positive semidefinite exactly when a state on the ten-dimensional symmetric square of the four-dimensional local space is absolutely symmetric PPT."
+        },
+        "dependencies": "Use the state and support definitions on printed pages two and three, Definition Three on page eight, Theorem One on pages nine and ten, and Conjecture One on page fourteen. The Lean target imports Mathlib and uses its finite matrix, order, permutation, and sum notation and definitions.",
+        "domains": "The paper works on states and unitaries on the symmetric square of a four-dimensional complex Hilbert space. The equivalent Lean statement uses ten real spectral coordinates, permutations of ten slots and quadratic forms on real vectors of length four.",
+        "evidence": {
+          "audit_sha256": "f00a7a90f6df0919a77fe6f618f04c59fa17398b01841ff4208b740ce17aea6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0138fc28a88b3ccd9466fdfc13b00c33cd2c9bfd59996a835534345530d34f98"
+        },
+        "nonvacuity": "The normalized identity state has ten equal positive eigenvalues and supplies an admissible spectrum. The ten-position identity permutation, the four specified permutations, and real test vectors all exist.",
+        "preparer": "site-publication-bd0c6396f3a4f092bd8635caaf683c000157b9d9",
+        "reviewer": "site-review-wNCZ30xz_dx4O3OlzU0uXbRG0WU46W9nKH7_3vILp3E",
+        "source_sha256": "eab7b84f712714968853315de8a543189f858b428799a2108ca853d20fc8c72a",
+        "target_digest": "373d8488de68d479eaaf5bc3944d4473e73c5889dc3f4a98e4a790203b931c82"
+      },
       "source": {
         "authors": [
           "Gabriel Champagne",
@@ -37,7 +61,7 @@
         "revision": "bd0c6396f3a4f092bd8635caaf683c000157b9d9",
         "sha256": "eab7b84f712714968853315de8a543189f858b428799a2108ca853d20fc8c72a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "373d8488de68d479eaaf5bc3944d4473e73c5889dc3f4a98e4a790203b931c82"
     }
   }
