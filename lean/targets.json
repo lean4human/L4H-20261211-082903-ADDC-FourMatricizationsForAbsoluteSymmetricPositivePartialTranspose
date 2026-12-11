@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-082903-ADDC-FourMatricizationsForAbsoluteSymmetricPositivePartialTranspose",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho$ be any quantum state on the ten-dimensional symmetric subspace $S=\\operatorname{Sym}^2(\\mathbb C^4)$ of $\\mathbb C^4\\otimes\\mathbb C^4$, and let $P_S$ be the orthogonal projection onto $S$. The conjecture is that $\\rho$ is absolutely symmetric PPT if and only if all four matrices below are positive semidefinite for its ordered eigenvalues $\\lambda_1,\\ldots,\\lambda_{10}$.\n\n$$\nM_1=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_3&\\lambda_2&\\lambda_1\\\\\n\\lambda_3&2\\lambda_4&\\lambda_5&\\lambda_6\\\\\n\\lambda_2&\\lambda_5&2\\lambda_7&\\lambda_8\\\\\n\\lambda_1&\\lambda_6&\\lambda_8&2\\lambda_9\n\\end{pmatrix},\n\\qquad\nM_2=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_3&\\lambda_2&\\lambda_1\\\\\n\\lambda_3&2\\lambda_4&\\lambda_5&\\lambda_7\\\\\n\\lambda_2&\\lambda_5&2\\lambda_6&\\lambda_8\\\\\n\\lambda_1&\\lambda_7&\\lambda_8&2\\lambda_9\n\\end{pmatrix}.\n$$\n\n$$\nM_3=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_6&\\lambda_2&\\lambda_1\\\\\n\\lambda_6&2\\lambda_5&\\lambda_4&\\lambda_3\\\\\n\\lambda_2&\\lambda_4&2\\lambda_7&\\lambda_8\\\\\n\\lambda_1&\\lambda_3&\\lambda_8&2\\lambda_9\n\\end{pmatrix},\n\\qquad\nM_4=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_7&\\lambda_2&\\lambda_1\\\\\n\\lambda_7&2\\lambda_5&\\lambda_4&\\lambda_3\\\\\n\\lambda_2&\\lambda_4&2\\lambda_6&\\lambda_8\\\\\n\\lambda_1&\\lambda_3&\\lambda_8&2\\lambda_9\n\\end{pmatrix}.\n$$\n\nHere absolute symmetric PPT means that $P_S(U\\rho U^*)^\\Gamma P_S$ is positive semidefinite for every unitary $U$ on $S$. Before the partial transpose $\\Gamma$ on the second tensor factor, extend $U\\rho U^*$ by zero on $S^\\perp$.\n\nBy Theorem One of the paper, this is equivalent to the following spectral assertion. For every ordered state spectrum, the four matrices above are positive semidefinite if and only if every symmetric matricization of the spectrum is positive semidefinite. To form such a matricization, fill the upper triangle, including the diagonal, with the ten entries in any order, put zeros below it, and add the transpose.",
+          "title": "The four-matrix criterion for absolute symmetric PPT in local dimension four",
+          "value": "Decides whether the four specified positive semidefiniteness tests characterize absolute symmetric PPT in local dimension four."
+        },
+        "zh": {
+          "statement": "设 $\\rho$ 是 $\\mathbb C^4\\otimes\\mathbb C^4$ 的十维对称子空间 $S=\\operatorname{Sym}^2(\\mathbb C^4)$ 上的任意量子态，$P_S$ 是到 $S$ 的正交投影。猜想断言，$\\rho$ 具有绝对对称 PPT 性质，当且仅当由它的有序特征值 $\\lambda_1,\\ldots,\\lambda_{10}$ 得到的下列四个矩阵均为半正定。\n\n$$\nM_1=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_3&\\lambda_2&\\lambda_1\\\\\n\\lambda_3&2\\lambda_4&\\lambda_5&\\lambda_6\\\\\n\\lambda_2&\\lambda_5&2\\lambda_7&\\lambda_8\\\\\n\\lambda_1&\\lambda_6&\\lambda_8&2\\lambda_9\n\\end{pmatrix},\n\\qquad\nM_2=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_3&\\lambda_2&\\lambda_1\\\\\n\\lambda_3&2\\lambda_4&\\lambda_5&\\lambda_7\\\\\n\\lambda_2&\\lambda_5&2\\lambda_6&\\lambda_8\\\\\n\\lambda_1&\\lambda_7&\\lambda_8&2\\lambda_9\n\\end{pmatrix}.\n$$\n\n$$\nM_3=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_6&\\lambda_2&\\lambda_1\\\\\n\\lambda_6&2\\lambda_5&\\lambda_4&\\lambda_3\\\\\n\\lambda_2&\\lambda_4&2\\lambda_7&\\lambda_8\\\\\n\\lambda_1&\\lambda_3&\\lambda_8&2\\lambda_9\n\\end{pmatrix},\n\\qquad\nM_4=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_7&\\lambda_2&\\lambda_1\\\\\n\\lambda_7&2\\lambda_5&\\lambda_4&\\lambda_3\\\\\n\\lambda_2&\\lambda_4&2\\lambda_6&\\lambda_8\\\\\n\\lambda_1&\\lambda_3&\\lambda_8&2\\lambda_9\n\\end{pmatrix}.\n$$\n\n这里的绝对对称 PPT 性质是指对 $S$ 上的每个酉算子 $U$，$P_S(U\\rho U^*)^\\Gamma P_S$ 都是半正定的。对第二个张量因子取部分转置 $\\Gamma$ 之前，先将 $U\\rho U^*$ 在 $S^\\perp$ 上零延拓。\n\n由论文定理一，此猜想等价于如下谱命题。对于任意有序的量子态谱，上述四个矩阵均为半正定，当且仅当该谱的每个对称矩阵化均为半正定。对称矩阵化的构造是将十个谱项按任意顺序填入包含主对角线的上三角部分，在主对角线下方填零，再将所得矩阵与其转置相加。",
+          "title": "局部维数为四时绝对对称 PPT 的四矩阵判据",
+          "value": "判定指定四个矩阵的半正定性是否刻画局部维数为四时的绝对对称 PPT 性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gabriel Champagne",
+          "Nathaniel Johnston",
+          "Mitchell MacDonald",
+          "Logan Pipes"
+        ],
+        "locator": "Section Four, subsection One, Conjecture One, printed page fourteen",
+        "path": "README.md",
+        "prior_credit": "Champagne, Johnston, MacDonald, and Pipes posed Conjecture One and proved the criterion using all symmetric matricizations in Theorem One. Their numerical evidence motivated the four specified tests.",
+        "revision": "bd0c6396f3a4f092bd8635caaf683c000157b9d9",
+        "sha256": "eab7b84f712714968853315de8a543189f858b428799a2108ca853d20fc8c72a"
+      },
+      "state": "preparing",
+      "target_digest": "373d8488de68d479eaaf5bc3944d4473e73c5889dc3f4a98e4a790203b931c82"
+    }
+  }
 }
