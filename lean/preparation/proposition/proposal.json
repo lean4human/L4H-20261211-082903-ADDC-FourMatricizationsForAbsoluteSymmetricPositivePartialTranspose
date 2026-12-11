@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The state $\\rho$ is Hermitian positive semidefinite and has trace one. Its eigenvalues on $S$, counted with multiplicity, satisfy $\\lambda_1\\ge\\cdots\\ge\\lambda_{10}\\ge0$ and $\\sum_{j=1}^{10}\\lambda_j=1$.",
+      "id": "state-domain-and-normalization",
+      "lean_fragment": "  ∀ spectrum : Fin 10 → ℝ,\n    Antitone spectrum →\n    (0 ≤ spectrum 9) →\n    (Finset.univ.sum (fun i : Fin 10 => spectrum i) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here absolute symmetric PPT means that $P_S(U\\rho U^*)^\\Gamma P_S$ is positive semidefinite for every unitary $U$ on $S$. Before the partial transpose $\\Gamma$ on the second tensor factor, extend $U\\rho U^*$ by zero on $S^\\perp$.\n\nBy Theorem One of the paper, this is equivalent to the following spectral assertion.",
+      "id": "projected-partial-transpose-and-spectral-bridge",
+      "lean_fragment": "((∀ p : Equiv.Perm (Fin 10), psd (matricization spectrum (fun i => p i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To form such a matricization, fill the upper triangle, including the diagonal, with the ten entries in any order, put zeros below it, and add the transpose.",
+      "id": "symmetric-matricization",
+      "lean_fragment": "  let slot : Matrix (Fin 4) (Fin 4) (Fin 10) :=\n    !![0, 1, 2, 3;\n       1, 4, 5, 6;\n       2, 5, 7, 8;\n       3, 6, 8, 9]\n  let matricization (spectrum : Fin 10 → ℝ) (p : Fin 10 → Fin 10) :\n      Matrix (Fin 4) (Fin 4) ℝ :=\n    fun i j => if i = j then 2 * spectrum (p (slot i j)) else spectrum (p (slot i j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every ordered state spectrum, the four matrices above are positive semidefinite if and only if every symmetric matricization of the spectrum is positive semidefinite.",
+      "id": "real-psd-and-biconditional",
+      "lean_fragment": "  let psd (A : Matrix (Fin 4) (Fin 4) ℝ) : Prop :=\n    ∀ x : Fin 4 → ℝ,\n      0 ≤ Finset.univ.sum (fun i : Fin 4 =>\n        Finset.univ.sum (fun j : Fin 4 => x i * A i j * x j))\n  ∀ spectrum : Fin 10 → ℝ,\n    Antitone spectrum →\n    (0 ≤ spectrum 9) →\n    (Finset.univ.sum (fun i : Fin 10 => spectrum i) = 1) →\n    ((∀ p : Equiv.Perm (Fin 10), psd (matricization spectrum (fun i => p i))) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM_1=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_3&\\lambda_2&\\lambda_1\\\\\n\\lambda_3&2\\lambda_4&\\lambda_5&\\lambda_6\\\\\n\\lambda_2&\\lambda_5&2\\lambda_7&\\lambda_8\\\\\n\\lambda_1&\\lambda_6&\\lambda_8&2\\lambda_9\n\\end{pmatrix},\n\\qquad\nM_2=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_3&\\lambda_2&\\lambda_1\\\\\n\\lambda_3&2\\lambda_4&\\lambda_5&\\lambda_7\\\\\n\\lambda_2&\\lambda_5&2\\lambda_6&\\lambda_8\\\\\n\\lambda_1&\\lambda_7&\\lambda_8&2\\lambda_9\n\\end{pmatrix}.\n$$",
+      "id": "specified-matrices-one-and-two",
+      "lean_fragment": "(psd (matricization spectrum ![9, 2, 1, 0, 3, 4, 5, 6, 7, 8]) ∧\n       psd (matricization spectrum ![9, 2, 1, 0, 3, 4, 6, 5, 7, 8]) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM_3=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_6&\\lambda_2&\\lambda_1\\\\\n\\lambda_6&2\\lambda_5&\\lambda_4&\\lambda_3\\\\\n\\lambda_2&\\lambda_4&2\\lambda_7&\\lambda_8\\\\\n\\lambda_1&\\lambda_3&\\lambda_8&2\\lambda_9\n\\end{pmatrix},\n\\qquad\nM_4=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_7&\\lambda_2&\\lambda_1\\\\\n\\lambda_7&2\\lambda_5&\\lambda_4&\\lambda_3\\\\\n\\lambda_2&\\lambda_4&2\\lambda_6&\\lambda_8\\\\\n\\lambda_1&\\lambda_3&\\lambda_8&2\\lambda_9\n\\end{pmatrix}.\n$$",
+      "id": "specified-matrices-three-and-four",
+      "lean_fragment": "psd (matricization spectrum ![9, 5, 1, 0, 4, 3, 2, 6, 7, 8]) ∧\n       psd (matricization spectrum ![9, 6, 1, 0, 4, 3, 2, 5, 7, 8])))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bd0c6396f3a4f092bd8635caaf683c000157b9d9",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the exact spectral equivalence between the four specified positive semidefiniteness tests and the tests for all symmetric arrangements. The unresolved direction is sufficiency of the four tests.",
+      "credit": "Gabriel Champagne, Nathaniel Johnston, Mitchell MacDonald, and Logan Pipes posed Conjecture One in the first arXiv version in 2021 and proved the all-matricizations equivalence in Theorem One of the same paper.",
+      "motivation": "The general spectral test requires checking every symmetric arrangement of the ten eigenvalues. The conjecture asks whether four particular matrices suffice in local dimension four.",
+      "statement": "Let $\\rho$ be any quantum state on the ten-dimensional symmetric subspace $S=\\operatorname{Sym}^2(\\mathbb C^4)$ of $\\mathbb C^4\\otimes\\mathbb C^4$, and let $P_S$ be the orthogonal projection onto $S$. The conjecture is that $\\rho$ is absolutely symmetric PPT if and only if all four matrices below are positive semidefinite for its ordered eigenvalues $\\lambda_1,\\ldots,\\lambda_{10}$.\n\n$$\nM_1=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_3&\\lambda_2&\\lambda_1\\\\\n\\lambda_3&2\\lambda_4&\\lambda_5&\\lambda_6\\\\\n\\lambda_2&\\lambda_5&2\\lambda_7&\\lambda_8\\\\\n\\lambda_1&\\lambda_6&\\lambda_8&2\\lambda_9\n\\end{pmatrix},\n\\qquad\nM_2=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_3&\\lambda_2&\\lambda_1\\\\\n\\lambda_3&2\\lambda_4&\\lambda_5&\\lambda_7\\\\\n\\lambda_2&\\lambda_5&2\\lambda_6&\\lambda_8\\\\\n\\lambda_1&\\lambda_7&\\lambda_8&2\\lambda_9\n\\end{pmatrix}.\n$$\n\n$$\nM_3=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_6&\\lambda_2&\\lambda_1\\\\\n\\lambda_6&2\\lambda_5&\\lambda_4&\\lambda_3\\\\\n\\lambda_2&\\lambda_4&2\\lambda_7&\\lambda_8\\\\\n\\lambda_1&\\lambda_3&\\lambda_8&2\\lambda_9\n\\end{pmatrix},\n\\qquad\nM_4=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_7&\\lambda_2&\\lambda_1\\\\\n\\lambda_7&2\\lambda_5&\\lambda_4&\\lambda_3\\\\\n\\lambda_2&\\lambda_4&2\\lambda_6&\\lambda_8\\\\\n\\lambda_1&\\lambda_3&\\lambda_8&2\\lambda_9\n\\end{pmatrix}.\n$$\n\nHere absolute symmetric PPT means that $P_S(U\\rho U^*)^\\Gamma P_S$ is positive semidefinite for every unitary $U$ on $S$. Before the partial transpose $\\Gamma$ on the second tensor factor, extend $U\\rho U^*$ by zero on $S^\\perp$.\n\nBy Theorem One of the paper, this is equivalent to the following spectral assertion. For every ordered state spectrum, the four matrices above are positive semidefinite if and only if every symmetric matricization of the spectrum is positive semidefinite. To form such a matricization, fill the upper triangle, including the diagonal, with the ten entries in any order, put zeros below it, and add the transpose.",
+      "title": "The four-matrix criterion for absolute symmetric PPT in local dimension four"
+    },
+    "zh": {
+      "contribution": "Lean 命题将原猜想表述为四个指定矩阵的半正定性与所有对称矩阵化的半正定性之间的等价关系。尚待解决的是四个指定检验的充分性。",
+      "credit": "Gabriel Champagne、Nathaniel Johnston、Mitchell MacDonald 和 Logan Pipes 在二零二一年 arXiv 第一版正文第十四页提出猜想一，并在同篇论文的定理一证明全体对称矩阵化判据。",
+      "motivation": "通用谱判据要求检查十个特征值的所有对称矩阵化。这个猜想询问局部维数为四时，四个指定矩阵的半正定性是否已经足够。",
+      "statement": "设 $\\rho$ 是 $\\mathbb C^4\\otimes\\mathbb C^4$ 的十维对称子空间 $S=\\operatorname{Sym}^2(\\mathbb C^4)$ 上的任意量子态，$P_S$ 是到 $S$ 的正交投影。猜想断言，$\\rho$ 具有绝对对称 PPT 性质，当且仅当由它的有序特征值 $\\lambda_1,\\ldots,\\lambda_{10}$ 得到的下列四个矩阵均为半正定。\n\n$$\nM_1=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_3&\\lambda_2&\\lambda_1\\\\\n\\lambda_3&2\\lambda_4&\\lambda_5&\\lambda_6\\\\\n\\lambda_2&\\lambda_5&2\\lambda_7&\\lambda_8\\\\\n\\lambda_1&\\lambda_6&\\lambda_8&2\\lambda_9\n\\end{pmatrix},\n\\qquad\nM_2=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_3&\\lambda_2&\\lambda_1\\\\\n\\lambda_3&2\\lambda_4&\\lambda_5&\\lambda_7\\\\\n\\lambda_2&\\lambda_5&2\\lambda_6&\\lambda_8\\\\\n\\lambda_1&\\lambda_7&\\lambda_8&2\\lambda_9\n\\end{pmatrix}.\n$$\n\n$$\nM_3=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_6&\\lambda_2&\\lambda_1\\\\\n\\lambda_6&2\\lambda_5&\\lambda_4&\\lambda_3\\\\\n\\lambda_2&\\lambda_4&2\\lambda_7&\\lambda_8\\\\\n\\lambda_1&\\lambda_3&\\lambda_8&2\\lambda_9\n\\end{pmatrix},\n\\qquad\nM_4=\\begin{pmatrix}\n2\\lambda_{10}&\\lambda_7&\\lambda_2&\\lambda_1\\\\\n\\lambda_7&2\\lambda_5&\\lambda_4&\\lambda_3\\\\\n\\lambda_2&\\lambda_4&2\\lambda_6&\\lambda_8\\\\\n\\lambda_1&\\lambda_3&\\lambda_8&2\\lambda_9\n\\end{pmatrix}.\n$$\n\n这里的绝对对称 PPT 性质是指对 $S$ 上的每个酉算子 $U$，$P_S(U\\rho U^*)^\\Gamma P_S$ 都是半正定的。对第二个张量因子取部分转置 $\\Gamma$ 之前，先将 $U\\rho U^*$ 在 $S^\\perp$ 上零延拓。\n\n由论文定理一，此猜想等价于如下谱命题。对于任意有序的量子态谱，上述四个矩阵均为半正定，当且仅当该谱的每个对称矩阵化均为半正定。对称矩阵化的构造是将十个谱项按任意顺序填入包含主对角线的上三角部分，在主对角线下方填零，再将所得矩阵与其转置相加。",
+      "title": "局部维数为四时绝对对称 PPT 的四矩阵判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-082903-ADDC-FourMatricizationsForAbsoluteSymmetricPositivePartialTranspose",
+  "review_scope": {
+    "boundary_cases": "Repeated or zero eigenvalues and non-strict positive semidefiniteness are included when the entries sum to one. The all-zero spectrum is excluded by the trace-one condition.",
+    "correspondence": {
+      "conclusion": "The full symmetric-matricization test and the conjunction of the four displayed tests must agree. The full test implies the conjunction by specialization, and the converse is the unresolved implication.",
+      "correspondence": "Theorem One identifies the projected operator condition with the full spectral test. Every admissible tuple occurs as a state spectrum. Lean encodes all upper-triangle placements by permutations and tests real positive semidefiniteness by nonnegative quadratic forms. All four named permutations reproduce the original matrices entry by entry.",
+      "definitions": "The state is positive semidefinite Hermitian of trace one. Absolute symmetric PPT uses all unitaries on the symmetric subspace and the second-factor partial transpose, extended by zero before transposing and then compressed on both sides. A symmetric matricization is an upper-triangular placement added to its transpose.",
+      "hypotheses": "The ten subspace eigenvalues are ordered non-increasingly, nonnegative, and sum to one. Lean uses an antitone real spectrum on ten indices, nonnegativity at the last index, and a unit finite sum.",
+      "reviewer": "site-review-wNCZ30xz_dx4O3OlzU0uXbRG0WU46W9nKH7_3vILp3E",
+      "scope": "The target formalizes the numbered dimension-four conjecture. Section Six item d recurs to this case and separately asks about a minimal test family in general. The adjacent witness-spectrum question in item c has its own proposition and proof.",
+      "source_statement": "Conjecture One on printed page fourteen of the first arXiv version asks whether the four displayed matrices are jointly positive semidefinite exactly when a state on the ten-dimensional symmetric square of the four-dimensional local space is absolutely symmetric PPT."
+    },
+    "dependencies": "Use the state and support definitions on printed pages two and three, Definition Three on page eight, Theorem One on pages nine and ten, and Conjecture One on page fourteen. The Lean target imports Mathlib and uses its finite matrix, order, permutation, and sum notation and definitions.",
+    "domains": "The paper works on states and unitaries on the symmetric square of a four-dimensional complex Hilbert space. The equivalent Lean statement uses ten real spectral coordinates, permutations of ten slots and quadratic forms on real vectors of length four.",
+    "nonvacuity": "The normalized identity state has ten equal positive eigenvalues and supplies an admissible spectrum. The ten-position identity permutation, the four specified permutations, and real test vectors all exist.",
+    "preparer": "site-publication-bd0c6396f3a4f092bd8635caaf683c000157b9d9",
+    "reviewer": "site-review-wNCZ30xz_dx4O3OlzU0uXbRG0WU46W9nKH7_3vILp3E",
+    "source_sha256": "eab7b84f712714968853315de8a543189f858b428799a2108ca853d20fc8c72a",
+    "target_digest": "373d8488de68d479eaaf5bc3944d4473e73c5889dc3f4a98e4a790203b931c82"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gabriel Champagne",
+      "Nathaniel Johnston",
+      "Mitchell MacDonald",
+      "Logan Pipes"
+    ],
+    "locator": "Section Four, subsection One, Conjecture One, printed page fourteen",
+    "path": "README.md",
+    "prior_credit": "Champagne, Johnston, MacDonald, and Pipes posed Conjecture One and proved the criterion using all symmetric matricizations in Theorem One. Their numerical evidence motivated the four specified tests.",
+    "revision": "bd0c6396f3a4f092bd8635caaf683c000157b9d9",
+    "sha256": "eab7b84f712714968853315de8a543189f858b428799a2108ca853d20fc8c72a"
+  },
+  "source_digest": "eab7b84f712714968853315de8a543189f858b428799a2108ca853d20fc8c72a",
+  "sources": {
+    "README.md": {
+      "sha256": "eab7b84f712714968853315de8a543189f858b428799a2108ca853d20fc8c72a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let slot : Matrix (Fin 4) (Fin 4) (Fin 10) :=\n    !![0, 1, 2, 3;\n       1, 4, 5, 6;\n       2, 5, 7, 8;\n       3, 6, 8, 9]\n  let matricization (spectrum : Fin 10 → ℝ) (p : Fin 10 → Fin 10) :\n      Matrix (Fin 4) (Fin 4) ℝ :=\n    fun i j => if i = j then 2 * spectrum (p (slot i j)) else spectrum (p (slot i j))\n  let psd (A : Matrix (Fin 4) (Fin 4) ℝ) : Prop :=\n    ∀ x : Fin 4 → ℝ,\n      0 ≤ Finset.univ.sum (fun i : Fin 4 =>\n        Finset.univ.sum (fun j : Fin 4 => x i * A i j * x j))\n  ∀ spectrum : Fin 10 → ℝ,\n    Antitone spectrum →\n    (0 ≤ spectrum 9) →\n    (Finset.univ.sum (fun i : Fin 10 => spectrum i) = 1) →\n    ((∀ p : Equiv.Perm (Fin 10), psd (matricization spectrum (fun i => p i))) ↔\n      (psd (matricization spectrum ![9, 2, 1, 0, 3, 4, 5, 6, 7, 8]) ∧\n       psd (matricization spectrum ![9, 2, 1, 0, 3, 4, 6, 5, 7, 8]) ∧\n       psd (matricization spectrum ![9, 5, 1, 0, 4, 3, 2, 6, 7, 8]) ∧\n       psd (matricization spectrum ![9, 6, 1, 0, 4, 3, 2, 5, 7, 8])))\n",
+    "state": "preparing",
+    "target_digest": "373d8488de68d479eaaf5bc3944d4473e73c5889dc3f4a98e4a790203b931c82"
+  },
+  "target_id": "proposition"
+}
