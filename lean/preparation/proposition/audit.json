@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal consecutive eigenvalues and zero eigenvalues are allowed. The six ambient zero eigenvalues from extension outside the symmetric subspace are absent from the ten-entry spectrum.",
+      "clause": "state-domain-and-normalization",
+      "conclusion": "The equivalence to be audited holds for each spectrum subject to the three displayed hypotheses, giving the same state domain as in Conjecture One.",
+      "definitions": "A quantum state in Section Two is a positive semidefinite Hermitian operator of trace one. Section Two point Two gives ten eigenvalues on the symmetric subspace for local dimension four.",
+      "dependencies": "This uses the state conventions on printed pages two and three and the finite-dimensional spectral theorem. Choosing the diagonal operator realizes the converse from spectra to states.",
+      "hypotheses": "Antitone gives non-increasing order. Nonnegativity at the maximal index gives nonnegativity of every coordinate. Summing over the ten indices gives exactly trace one.",
+      "nonvacuity": "The constant spectrum with every entry one tenth is realized by the normalized identity on the ten-dimensional symmetric subspace and satisfies all three hypotheses.",
+      "quantifiers": "The outer quantifier ranges over every ordered ten-entry real spectrum. All such state spectra are realized by diagonal operators in an orthonormal basis of the symmetric square.",
+      "scope_and_credit": "The four original authors use the state convention for rho throughout the paper. This clause keeps local dimension four and imposes no strict ordering or full-rank assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All subspace unitaries are admitted, including the identity. Compression is taken even when the partial transpose has components outside the symmetric subspace.",
+      "clause": "projected-partial-transpose-and-spectral-bridge",
+      "conclusion": "By Theorem One, positive semidefiniteness of all symmetric matricizations is exactly the original absolute symmetric positive partial transpose side of the conjecture.",
+      "definitions": "Extend the conjugated state by zero to the ambient tensor product, transpose on its second factor, then compress on both sides by the orthogonal projection onto the symmetric subspace.",
+      "dependencies": "Printed page three supplies the support convention, Definition Three on printed page eight gives the projected test, and Theorem One on printed pages nine and ten supplies the spectral equivalence.",
+      "hypotheses": "Definition Three applies to symmetric states. Theorem One applies to the complete spectrum on the subspace, and Lean subjects its real tuple to exactly the corresponding state hypotheses.",
+      "nonvacuity": "The identity is a subspace unitary and the ten slots admit the identity permutation. On the normalized identity state, every symmetric matricization is positive semidefinite.",
+      "quantifiers": "Definition Three tests every unitary on the ten-dimensional symmetric subspace. Theorem One converts this state predicate to a universal quantifier over all symmetric placements of its spectrum.",
+      "scope_and_credit": "The projection and spectral equivalence are credited to the original paper. The Lean target uses the equivalent spectrum predicate for the projected condition in their Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Permutations of equal entries can give the same matrix and the universal test has the same truth value with such repetitions. Zeros contribute zero in whichever slot they occupy.",
+      "clause": "symmetric-matricization",
+      "conclusion": "The Lean function gives exactly the symmetric matricizations in the source, so testing every permutation tests every source matricization.",
+      "definitions": "The upper-triangle slots enumerate the ten positions once. The reflected slot map produces symmetry, and doubling only a diagonal entry implements addition of the upper-triangular matrix and its transpose.",
+      "dependencies": "The definition on printed page nine fills the upper triangle and adds the transpose. The ten upper-triangle slot indices in Lean are exactly zero through nine.",
+      "hypotheses": "The slot map and its reindexing act on all ten input positions for every real spectrum satisfying the state hypotheses. The permutation hypothesis comes from Equiv.Perm in the universal test.",
+      "nonvacuity": "The identity permutation yields a concrete matrix, so the permutation family is inhabited even when some eigenvalues coincide.",
+      "quantifiers": "The complete family ranges over permutations of the ten labeled spectrum positions, one for every bijective assignment to the ten upper-triangle slots.",
+      "scope_and_credit": "This is the original authors’ definition specialized to local dimension four and it covers the entire family used in Theorem One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness admits zero quadratic values and singular matrices. Repeated eigenvalues or a vanishing last eigenvalue are within the spectral domain.",
+      "clause": "real-psd-and-biconditional",
+      "conclusion": "Lean writes both implications, with all symmetric matricizations on the left and the four specified tests on the right. The established implication goes from all tests to the four, and the opposite is the conjectural sufficiency.",
+      "definitions": "For these real symmetric matrices, the double sum is the quadratic form evaluated on a real vector. Nonnegativity on all real vectors is equivalent to positive semidefiniteness.",
+      "dependencies": "Theorem One gives the full spectral criterion and its proof uses the real quadratic form on printed page ten. Conjecture One uses a biconditional on printed page fourteen.",
+      "hypotheses": "Ordering, nonnegativity and trace one restrict only the spectrum. No normalization is imposed on the vector in the quadratic form and no definiteness or rank assumption is added to a test.",
+      "nonvacuity": "The constant spectrum of one tenth gives, in each test, one tenth times the sum of the identity and the all-ones matrix. Its quadratic form is nonnegative.",
+      "quantifiers": "The outer quantifier covers all admissible spectra. Each positive semidefiniteness test covers every real vector of length four, and the full family quantifies over all slot permutations.",
+      "scope_and_credit": "The conjecture concerns sufficiency of the named four tests at dimension four. The minimum-cardinality question in the conclusion section has separate scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal eigenvalues can make the two formulas give the same matrix. Zero eigenvalues and singular positive semidefinite instances still undergo the same two tests.",
+      "clause": "specified-matrices-one-and-two",
+      "conclusion": "Positive semidefiniteness of matrices one and two contributes two of the four conjuncts in the criterion. The proof of necessity specializes the universal test to each of these placements.",
+      "definitions": "Matrices one and two are real symmetric. They share the first row, and the sixth and seventh eigenvalues exchange roles between the third diagonal position and the second-to-fourth off-diagonal position.",
+      "dependencies": "Printed page fourteen supplies matrices one and two. The frozen Lean slot map and the two zero-based vectors give the same sixteen entries for each matrix.",
+      "hypotheses": "Both displayed placements use every labeled eigenvalue position once in the upper triangle, with the diagonal doubled. Both use the same ordered, nonnegative, trace-one spectrum.",
+      "nonvacuity": "The named placements are actual permutations of the ten positions. They are both defined for the normalized identity spectrum and are both positive semidefinite on that spectrum.",
+      "quantifiers": "For every admissible spectrum, each specified permutation is evaluated on the same ten inputs and its associated matrix is tested on every real vector of length four.",
+      "scope_and_credit": "The two tests belong to the original four-author conjecture. Their conjunction with the other pair is the proposed sufficient test in local dimension four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal eigenvalues can make the two formulas give the same matrix. Zero eigenvalues and singular positive semidefinite instances still undergo the same two tests.",
+      "clause": "specified-matrices-three-and-four",
+      "conclusion": "Positive semidefiniteness of matrices three and four contributes two of the four conjuncts in the criterion. The proof of necessity specializes the universal test to each of these placements.",
+      "definitions": "Matrices three and four are exactly the two designated real symmetric matrices in their panel. The pair shares the first-row entries in columns three and four. The sixth and seventh eigenvalues exchange first-to-second off-diagonal and third diagonal assignments.",
+      "dependencies": "Printed page fourteen supplies matrices three and four. The frozen Lean slot map and the two zero-based vectors give the same sixteen entries for each matrix.",
+      "hypotheses": "Both displayed placements use every labeled eigenvalue position once in the upper triangle, with the diagonal doubled. Both use the same ordered, nonnegative, trace-one spectrum.",
+      "nonvacuity": "The named placements are actual permutations of the ten positions. They are both defined for the normalized identity spectrum and are both positive semidefinite on that spectrum.",
+      "quantifiers": "For every admissible spectrum, each specified permutation is evaluated on the same ten inputs and its associated matrix is tested on every real vector of length four.",
+      "scope_and_credit": "The two tests belong to the original four-author conjecture. Their conjunction with the other pair is the proposed sufficient test in local dimension four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0138fc28a88b3ccd9466fdfc13b00c33cd2c9bfd59996a835534345530d34f98",
+  "repository": "lean4human/L4H-20261211-082903-ADDC-FourMatricizationsForAbsoluteSymmetricPositivePartialTranspose",
+  "reviewer_operation": "site-review-wNCZ30xz_dx4O3OlzU0uXbRG0WU46W9nKH7_3vILp3E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed source is the numbered Conjecture One on printed page fourteen of the first arXiv version. The six clauses account for the state domain and normalization, the projected partial transpose condition and its published spectral equivalent, all symmetric placements, the real positive semidefiniteness tests and both implications, and the four specified matrices in source order. The general minimal-family question and the two-qubit witness-spectrum question have separate original wordings in Section Six.",
+  "source_digest": "eab7b84f712714968853315de8a543189f858b428799a2108ca853d20fc8c72a",
+  "target_id": "proposition"
+}
