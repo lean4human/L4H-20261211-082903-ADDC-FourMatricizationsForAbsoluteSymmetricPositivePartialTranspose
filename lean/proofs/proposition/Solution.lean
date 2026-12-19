@@ -1,16 +1,14 @@
 import Target
 
-namespace FourMatricizations
-
 private def slot : Matrix (Fin 4) (Fin 4) (Fin 10) :=
   !![0, 1, 2, 3;
      1, 4, 5, 6;
      2, 5, 7, 8;
      3, 6, 8, 9]
 
-private def matricization (spectrum : Fin 10 → ℝ) (p : Fin 10 → Fin 10) :
+private def matricization (witnessSpectrum : Fin 10 → ℝ) (p : Fin 10 → Fin 10) :
     Matrix (Fin 4) (Fin 4) ℝ :=
-  fun i j => if i = j then 2 * spectrum (p (slot i j)) else spectrum (p (slot i j))
+  fun i j => if i = j then 2 * witnessSpectrum (p (slot i j)) else witnessSpectrum (p (slot i j))
 
 private def quad (A : Matrix (Fin 4) (Fin 4) ℝ) (x : Fin 4 → ℝ) : ℝ :=
   ∑ i, ∑ j, x i * A i j * x j
@@ -18,18 +16,18 @@ private def quad (A : Matrix (Fin 4) (Fin 4) ℝ) (x : Fin 4 → ℝ) : ℝ :=
 private def Pos (A : Matrix (Fin 4) (Fin 4) ℝ) : Prop :=
   ∀ x, 0 ≤ quad A x
 
-private noncomputable def spectrum : Fin 10 → ℝ :=
+private noncomputable def witnessSpectrum : Fin 10 → ℝ :=
   fun i => (![108, 108, 108, 108, 75, 75, 75, 75, 73, 62] i : ℝ) / 867
 
-private theorem spectrum_antitone : Antitone spectrum := by
+private theorem spectrum_antitone : Antitone witnessSpectrum := by
   intro i j hij
-  fin_cases i <;> fin_cases j <;> (try norm_num at hij) <;> norm_num [spectrum]
+  fin_cases i <;> fin_cases j <;> (try norm_num at hij) <;> norm_num [witnessSpectrum]
 
-private theorem spectrum_nonneg : 0 ≤ spectrum 9 := by
-  norm_num [spectrum]
+private theorem spectrum_nonneg : 0 ≤ witnessSpectrum 9 := by
+  norm_num [witnessSpectrum]
 
-private theorem spectrum_sum : ∑ i, spectrum i = 1 := by
-  norm_num [Fin.sum_univ_succ, spectrum]
+private theorem spectrum_sum : ∑ i, witnessSpectrum i = 1 := by
+  norm_num [Fin.sum_univ_succ, witnessSpectrum]
 
 private def checkedFirst : Matrix (Fin 4) (Fin 4) ℝ :=
   !![124, 108, 108, 108;
@@ -77,26 +75,26 @@ private theorem normalized_positive (A : Matrix (Fin 4) (Fin 4) ℝ) (h : Pos A)
   exact mul_nonneg (by norm_num) (h x)
 
 private theorem good :
-    Pos (matricization spectrum ![9, 2, 1, 0, 3, 4, 5, 6, 7, 8]) ∧
-    Pos (matricization spectrum ![9, 2, 1, 0, 3, 4, 6, 5, 7, 8]) ∧
-    Pos (matricization spectrum ![9, 5, 1, 0, 4, 3, 2, 6, 7, 8]) ∧
-    Pos (matricization spectrum ![9, 6, 1, 0, 4, 3, 2, 5, 7, 8]) := by
-  have h₁ : matricization spectrum ![9, 2, 1, 0, 3, 4, 5, 6, 7, 8] =
+    Pos (matricization witnessSpectrum ![9, 2, 1, 0, 3, 4, 5, 6, 7, 8]) ∧
+    Pos (matricization witnessSpectrum ![9, 2, 1, 0, 3, 4, 6, 5, 7, 8]) ∧
+    Pos (matricization witnessSpectrum ![9, 5, 1, 0, 4, 3, 2, 6, 7, 8]) ∧
+    Pos (matricization witnessSpectrum ![9, 6, 1, 0, 4, 3, 2, 5, 7, 8]) := by
+  have h₁ : matricization witnessSpectrum ![9, 2, 1, 0, 3, 4, 5, 6, 7, 8] =
       (1 / 867 : ℝ) • checkedFirst := by
     ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [matricization, spectrum, slot, checkedFirst]
-  have h₂ : matricization spectrum ![9, 2, 1, 0, 3, 4, 6, 5, 7, 8] =
+    fin_cases i <;> fin_cases j <;> norm_num [matricization, witnessSpectrum, slot, checkedFirst]
+  have h₂ : matricization witnessSpectrum ![9, 2, 1, 0, 3, 4, 6, 5, 7, 8] =
       (1 / 867 : ℝ) • checkedFirst := by
     ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [matricization, spectrum, slot, checkedFirst]
-  have h₃ : matricization spectrum ![9, 5, 1, 0, 4, 3, 2, 6, 7, 8] =
+    fin_cases i <;> fin_cases j <;> norm_num [matricization, witnessSpectrum, slot, checkedFirst]
+  have h₃ : matricization witnessSpectrum ![9, 5, 1, 0, 4, 3, 2, 6, 7, 8] =
       (1 / 867 : ℝ) • checkedSecond := by
     ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [matricization, spectrum, slot, checkedSecond]
-  have h₄ : matricization spectrum ![9, 6, 1, 0, 4, 3, 2, 5, 7, 8] =
+    fin_cases i <;> fin_cases j <;> norm_num [matricization, witnessSpectrum, slot, checkedSecond]
+  have h₄ : matricization witnessSpectrum ![9, 6, 1, 0, 4, 3, 2, 5, 7, 8] =
       (1 / 867 : ℝ) • checkedSecond := by
     ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [matricization, spectrum, slot, checkedSecond]
+    fin_cases i <;> fin_cases j <;> norm_num [matricization, witnessSpectrum, slot, checkedSecond]
   rw [h₁, h₂, h₃, h₄]
   exact ⟨normalized_positive _ first_positive, normalized_positive _ first_positive,
     normalized_positive _ second_positive, normalized_positive _ second_positive⟩
@@ -112,17 +110,15 @@ private def otherPerm : Equiv.Perm (Fin 10) where
 
 private def testVector : Fin 4 → ℝ := ![-59, -39, 47, 47]
 
-private theorem bad : quad (matricization spectrum otherPerm) testVector = -2 / 867 := by
-  norm_num [quad, matricization, spectrum, slot, otherPerm, otherOrder, testVector,
+private theorem bad : quad (matricization witnessSpectrum otherPerm) testVector = -2 / 867 := by
+  norm_num [quad, matricization, witnessSpectrum, slot, otherPerm, otherOrder, testVector,
     Fin.sum_univ_succ]
 
-end FourMatricizations
 
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
-  open FourMatricizations in
-    have hAll := (h spectrum spectrum_antitone spectrum_nonneg spectrum_sum).2 good
-    have hNonneg := hAll otherPerm testVector
-    change 0 ≤ quad (matricization spectrum otherPerm) testVector at hNonneg
-    rw [bad] at hNonneg
-    norm_num at hNonneg
+  have hAll := (h witnessSpectrum spectrum_antitone spectrum_nonneg spectrum_sum).2 good
+  have hNonneg := hAll otherPerm testVector
+  change 0 ≤ quad (matricization witnessSpectrum otherPerm) testVector at hNonneg
+  rw [bad] at hNonneg
+  norm_num at hNonneg
